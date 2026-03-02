@@ -3,6 +3,7 @@ const sidebars = {
   docsSidebar: [
     "intro",
     "getting-started",
+    "remote-setup",
     {
       type: "category",
       label: "Tools Reference",

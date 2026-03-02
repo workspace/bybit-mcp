@@ -4,6 +4,8 @@ sidebar_position: 2
 
 # Getting Started
 
+This guide covers **local mode** (stdio) for use with Claude Desktop, Cursor, and similar MCP clients. For remote deployment, see [Remote Setup](./remote-setup).
+
 ## Prerequisites
 
 - Python 3.11+
@@ -87,3 +89,8 @@ Ask your AI assistant:
 > "What's the current BTC price on Bybit?"
 
 If configured correctly, it will use the `get_tickers` tool to fetch the price.
+
+## Next Steps
+
+- [Remote Setup](./remote-setup) — Deploy as a remote MCP server with Docker + OAuth
+- [Tools Reference](./tools/market) — Full list of available tools
