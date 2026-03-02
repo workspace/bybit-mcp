@@ -3,8 +3,20 @@ services:
     build: .
     ports:
       - "${BYBIT_MCP_PORT:-8000}:${BYBIT_MCP_PORT:-8000}"
-    env_file:
-      - .env
+    environment:
+      # Transport
+      - BYBIT_MCP_TRANSPORT=${BYBIT_MCP_TRANSPORT:-streamable-http}
+      - BYBIT_MCP_HOST=${BYBIT_MCP_HOST:-0.0.0.0}
+      - BYBIT_MCP_PORT=${BYBIT_MCP_PORT:-8000}
+      # Auth
+      - BYBIT_MCP_ADMIN_USERNAME=${BYBIT_MCP_ADMIN_USERNAME:-admin}
+      - BYBIT_MCP_ADMIN_PASSWORD=${BYBIT_MCP_ADMIN_PASSWORD:?Set BYBIT_MCP_ADMIN_PASSWORD}
+      - BYBIT_MCP_SECRET_KEY=${BYBIT_MCP_SECRET_KEY:?Set BYBIT_MCP_SECRET_KEY}
+      - BYBIT_MCP_ISSUER_URL=${BYBIT_MCP_ISSUER_URL:?Set BYBIT_MCP_ISSUER_URL}
+      # Database
+      - BYBIT_MCP_DB_PATH=/app/data/bybit_mcp.db
+      # Bybit defaults (credentials are set via /settings page)
+      - BYBIT_TESTNET=${BYBIT_TESTNET:-true}
     volumes:
       - bybit-data:/app/data
     restart: unless-stopped
