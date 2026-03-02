@@ -42,20 +42,30 @@ class TestSetLeverage:
     @pytest.mark.asyncio
     async def test_returns_confirmation(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "trade")
-        result = await mcp_app.call_tool("set_leverage", {
-            "category": "linear", "symbol": "BTCUSDT",
-            "buyLeverage": "10", "sellLeverage": "10",
-        })
+        result = await mcp_app.call_tool(
+            "set_leverage",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "buyLeverage": "10",
+                "sellLeverage": "10",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert data["status"] == "confirmation_required"
 
     @pytest.mark.asyncio
     async def test_requires_trade_mode(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "read")
-        result = await mcp_app.call_tool("set_leverage", {
-            "category": "linear", "symbol": "BTCUSDT",
-            "buyLeverage": "10", "sellLeverage": "10",
-        })
+        result = await mcp_app.call_tool(
+            "set_leverage",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "buyLeverage": "10",
+                "sellLeverage": "10",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert "error" in data
 
@@ -64,11 +74,18 @@ class TestSetTradingStop:
     @pytest.mark.asyncio
     async def test_executes_directly(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "trade")
-        await mcp_app.call_tool("set_trading_stop", {
-            "category": "linear", "symbol": "BTCUSDT", "takeProfit": "50000",
-        })
+        await mcp_app.call_tool(
+            "set_trading_stop",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "takeProfit": "50000",
+            },
+        )
         patch_session.set_trading_stop.assert_called_once_with(
-            category="linear", symbol="BTCUSDT", takeProfit="50000",
+            category="linear",
+            symbol="BTCUSDT",
+            takeProfit="50000",
         )
 
 
@@ -76,9 +93,16 @@ class TestSetAutoAddMargin:
     @pytest.mark.asyncio
     async def test_executes_directly(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "trade")
-        await mcp_app.call_tool("set_auto_add_margin", {
-            "category": "linear", "symbol": "BTCUSDT", "autoAddMargin": 1,
-        })
+        await mcp_app.call_tool(
+            "set_auto_add_margin",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "autoAddMargin": 1,
+            },
+        )
         patch_session.set_auto_add_margin.assert_called_once_with(
-            category="linear", symbol="BTCUSDT", autoAddMargin=1,
+            category="linear",
+            symbol="BTCUSDT",
+            autoAddMargin=1,
         )

@@ -1,7 +1,5 @@
 """Tests for config module."""
 
-
-
 from bybit_mcp_server.config import (
     MODE_PERMISSIONS,
     Mode,

@@ -49,10 +49,16 @@ class TestPlaceOrder:
     @pytest.mark.asyncio
     async def test_requires_trade_mode(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "read")
-        result = await mcp_app.call_tool("place_order", {
-            "category": "linear", "symbol": "BTCUSDT", "side": "Buy",
-            "orderType": "Market", "qty": "0.001",
-        })
+        result = await mcp_app.call_tool(
+            "place_order",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "side": "Buy",
+                "orderType": "Market",
+                "qty": "0.001",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert "error" in data
         assert "Permission denied" in data["error"]
@@ -60,10 +66,16 @@ class TestPlaceOrder:
     @pytest.mark.asyncio
     async def test_returns_confirmation(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "trade")
-        result = await mcp_app.call_tool("place_order", {
-            "category": "linear", "symbol": "BTCUSDT", "side": "Buy",
-            "orderType": "Market", "qty": "0.001",
-        })
+        result = await mcp_app.call_tool(
+            "place_order",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "side": "Buy",
+                "orderType": "Market",
+                "qty": "0.001",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert data["status"] == "confirmation_required"
         assert "confirmation_id" in data
@@ -73,18 +85,28 @@ class TestCancelOrder:
     @pytest.mark.asyncio
     async def test_executes_directly(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "trade")
-        result = await mcp_app.call_tool("cancel_order", {
-            "category": "spot", "symbol": "BTCUSDT", "orderId": "1234",
-        })
+        result = await mcp_app.call_tool(
+            "cancel_order",
+            {
+                "category": "spot",
+                "symbol": "BTCUSDT",
+                "orderId": "1234",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert data["orderId"] == "1234"
 
     @pytest.mark.asyncio
     async def test_requires_trade_mode(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "read")
-        result = await mcp_app.call_tool("cancel_order", {
-            "category": "spot", "symbol": "BTCUSDT", "orderId": "1234",
-        })
+        result = await mcp_app.call_tool(
+            "cancel_order",
+            {
+                "category": "spot",
+                "symbol": "BTCUSDT",
+                "orderId": "1234",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert "error" in data
 

@@ -45,13 +45,24 @@ class TestGetKline:
 
     @pytest.mark.asyncio
     async def test_optional_params(self, mcp_app, patch_session):
-        await mcp_app.call_tool("get_kline", {
-            "category": "linear", "symbol": "BTCUSDT", "interval": "1",
-            "start": 1000, "end": 2000, "limit": 100,
-        })
+        await mcp_app.call_tool(
+            "get_kline",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "interval": "1",
+                "start": 1000,
+                "end": 2000,
+                "limit": 100,
+            },
+        )
         patch_session.get_kline.assert_called_once_with(
-            category="linear", symbol="BTCUSDT", interval="1",
-            start=1000, end=2000, limit=100,
+            category="linear",
+            symbol="BTCUSDT",
+            interval="1",
+            start=1000,
+            end=2000,
+            limit=100,
         )
 
 
@@ -86,9 +97,16 @@ class TestGetPublicTrades:
 class TestGetOpenInterest:
     @pytest.mark.asyncio
     async def test_basic(self, mcp_app, patch_session):
-        await mcp_app.call_tool("get_open_interest", {
-            "category": "linear", "symbol": "BTCUSDT", "intervalTime": "1h",
-        })
+        await mcp_app.call_tool(
+            "get_open_interest",
+            {
+                "category": "linear",
+                "symbol": "BTCUSDT",
+                "intervalTime": "1h",
+            },
+        )
         patch_session.get_open_interest.assert_called_once_with(
-            category="linear", symbol="BTCUSDT", intervalTime="1h",
+            category="linear",
+            symbol="BTCUSDT",
+            intervalTime="1h",
         )

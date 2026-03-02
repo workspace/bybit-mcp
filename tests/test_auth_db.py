@@ -1,6 +1,5 @@
 """Tests for auth/db.py — SQLite database layer."""
 
-import os
 import time
 
 import pytest
@@ -90,14 +89,14 @@ class TestOAuthAuthCodes:
         from bybit_mcp_server.auth.db import delete_auth_code, load_auth_code, save_auth_code, save_oauth_client
 
         save_oauth_client(db_path, "c1", '{"client_id":"c1"}')
-        save_auth_code(db_path, "code-2", "c1", '{}', time.time() + 300)
+        save_auth_code(db_path, "code-2", "c1", "{}", time.time() + 300)
         delete_auth_code(db_path, "code-2")
         assert load_auth_code(db_path, "code-2") is None
 
 
 class TestOAuthTokens:
     def test_save_and_load(self, db_path):
-        from bybit_mcp_server.auth.db import save_oauth_client, save_token, load_token
+        from bybit_mcp_server.auth.db import load_token, save_oauth_client, save_token
 
         save_oauth_client(db_path, "c1", '{"client_id":"c1"}')
         save_token(db_path, "access-1", "access", "c1", ["read"], expires_at=int(time.time()) + 3600)
@@ -106,7 +105,7 @@ class TestOAuthTokens:
         assert row["token"] == "access-1"
 
     def test_expired_token_returns_none(self, db_path):
-        from bybit_mcp_server.auth.db import save_oauth_client, save_token, load_token
+        from bybit_mcp_server.auth.db import load_token, save_oauth_client, save_token
 
         save_oauth_client(db_path, "c1", '{"client_id":"c1"}')
         save_token(db_path, "expired", "access", "c1", ["read"], expires_at=int(time.time()) - 1)
@@ -159,7 +158,9 @@ class TestBybitCredentials:
 
         save_bybit_credentials(db_path, "my-api-key", "my-api-secret")
         conn = sqlite3.connect(db_path)
-        row = conn.execute("SELECT api_key_encrypted, api_secret_encrypted FROM bybit_credentials WHERE id = 1").fetchone()
+        row = conn.execute(
+            "SELECT api_key_encrypted, api_secret_encrypted FROM bybit_credentials WHERE id = 1"
+        ).fetchone()
         conn.close()
         assert b"my-api-key" not in row[0]
         assert b"my-api-secret" not in row[1]

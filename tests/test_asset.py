@@ -54,10 +54,16 @@ class TestInternalTransfer:
     @pytest.mark.asyncio
     async def test_requires_full_mode(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "trade")
-        result = await mcp_app.call_tool("internal_transfer", {
-            "transferId": "uuid-1", "coin": "USDT", "amount": "100",
-            "fromAccountType": "UNIFIED", "toAccountType": "FUND",
-        })
+        result = await mcp_app.call_tool(
+            "internal_transfer",
+            {
+                "transferId": "uuid-1",
+                "coin": "USDT",
+                "amount": "100",
+                "fromAccountType": "UNIFIED",
+                "toAccountType": "FUND",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert "error" in data
         assert "Permission denied" in data["error"]
@@ -65,9 +71,15 @@ class TestInternalTransfer:
     @pytest.mark.asyncio
     async def test_returns_confirmation_in_full_mode(self, mcp_app, patch_session, monkeypatch):
         monkeypatch.setenv("BYBIT_MODE", "full")
-        result = await mcp_app.call_tool("internal_transfer", {
-            "transferId": "uuid-1", "coin": "USDT", "amount": "100",
-            "fromAccountType": "UNIFIED", "toAccountType": "FUND",
-        })
+        result = await mcp_app.call_tool(
+            "internal_transfer",
+            {
+                "transferId": "uuid-1",
+                "coin": "USDT",
+                "amount": "100",
+                "fromAccountType": "UNIFIED",
+                "toAccountType": "FUND",
+            },
+        )
         data = json.loads(result[0][0].text)
         assert data["status"] == "confirmation_required"
