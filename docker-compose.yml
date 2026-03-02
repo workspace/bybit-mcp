@@ -1,0 +1,12 @@
+services:
+  bybit-mcp:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - BYBIT_MCP_TRANSPORT=streamable-http
+      - BYBIT_MCP_HOST=0.0.0.0
+      - BYBIT_MCP_PORT=8000
+    restart: unless-stopped

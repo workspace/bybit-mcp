@@ -43,3 +43,21 @@ def get_api_secret() -> str | None:
 def get_recv_window() -> int | None:
     raw = os.getenv("BYBIT_RECV_WINDOW", "")
     return int(raw) if raw else None
+
+
+# --- Transport configuration ---
+
+
+def get_transport() -> str:
+    """Get transport type: 'stdio' (default, local) or 'streamable-http' (remote)."""
+    return os.getenv("BYBIT_MCP_TRANSPORT", "stdio")
+
+
+def get_host() -> str:
+    """Get host to bind for HTTP transport."""
+    return os.getenv("BYBIT_MCP_HOST", "0.0.0.0")
+
+
+def get_port() -> int:
+    """Get port to bind for HTTP transport."""
+    return int(os.getenv("BYBIT_MCP_PORT", "8000"))
