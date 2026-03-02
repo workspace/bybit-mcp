@@ -5,7 +5,7 @@ import json
 from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
-from bybit_mcp_server.config import get_host, get_port, get_transport
+from bybit_mcp_server.config import get_auth_enabled, get_host, get_issuer_url, get_port, get_transport
 from bybit_mcp_server.decorators import execute_confirmed, get_impl, require_mode
 from bybit_mcp_server.tools.account import register_account_tools
 from bybit_mcp_server.tools.asset import register_asset_tools
@@ -19,13 +19,43 @@ def create_mcp() -> FastMCP:
     transport = get_transport()
 
     if transport == "streamable-http":
-        server = FastMCP(
-            "bybit-mcp-server",
-            stateless_http=True,
-            json_response=True,
-            host=get_host(),
-            port=get_port(),
-        )
+        kwargs: dict = {
+            "stateless_http": True,
+            "json_response": True,
+            "host": get_host(),
+            "port": get_port(),
+        }
+
+        if get_auth_enabled():
+            from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
+            from pydantic import AnyHttpUrl
+
+            from bybit_mcp_server.auth.db import init_db
+            from bybit_mcp_server.auth.provider import BybitMCPAuthProvider
+
+            db_path = init_db()
+            auth_provider = BybitMCPAuthProvider(db_path)
+            issuer_url = AnyHttpUrl(get_issuer_url())
+
+            kwargs["auth_server_provider"] = auth_provider
+            kwargs["auth"] = AuthSettings(
+                issuer_url=issuer_url,
+                resource_server_url=issuer_url,
+                client_registration_options=ClientRegistrationOptions(
+                    enabled=True,
+                    valid_scopes=["mcp:tools"],
+                    default_scopes=["mcp:tools"],
+                ),
+                revocation_options=RevocationOptions(enabled=True),
+            )
+
+        server = FastMCP("bybit-mcp-server", **kwargs)
+
+        # Register settings web routes (only for remote mode with auth)
+        if get_auth_enabled():
+            from bybit_mcp_server.web.settings import register_settings_routes
+
+            register_settings_routes(server, db_path)
     else:
         server = FastMCP("bybit-mcp-server")
 
@@ -83,6 +113,10 @@ def main():
     For remote mode, also set:
       - BYBIT_MCP_HOST (default: 0.0.0.0)
       - BYBIT_MCP_PORT (default: 8000)
+
+    For auth (remote mode), also set:
+      - BYBIT_MCP_ADMIN_USERNAME, BYBIT_MCP_ADMIN_PASSWORD
+      - BYBIT_MCP_SECRET_KEY, BYBIT_MCP_ISSUER_URL
     """
     transport = get_transport()
 

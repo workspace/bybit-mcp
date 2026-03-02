@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Login - Bybit MCP{% endblock %}
+{% block content %}
+<h1>Bybit MCP Server</h1>
+<p class="subtitle">Sign in to continue</p>
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+<form method="post" action="/login">
+  {% if request_id %}
+  <input type="hidden" name="request_id" value="{{ request_id }}">
+  {% endif %}
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" required autofocus>
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" required>
+  <button type="submit">Sign in</button>
+</form>
+{% endblock %}

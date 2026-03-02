@@ -12,12 +12,16 @@ COPY src/ src/
 # Install dependencies (production only)
 RUN uv sync --no-dev --frozen
 
-# Default: remote HTTP transport
+# Data volume for SQLite database
+RUN mkdir -p /app/data
+VOLUME /app/data
+
+# Default: remote HTTP transport with auth
 ENV BYBIT_MCP_TRANSPORT=streamable-http
 ENV BYBIT_MCP_HOST=0.0.0.0
 ENV BYBIT_MCP_PORT=8000
+ENV BYBIT_MCP_DB_PATH=/app/data/bybit_mcp.db
 ENV BYBIT_TESTNET=true
-ENV BYBIT_MODE=read
 
 EXPOSE 8000
 

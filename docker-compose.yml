@@ -9,4 +9,10 @@ services:
       - BYBIT_MCP_TRANSPORT=streamable-http
       - BYBIT_MCP_HOST=0.0.0.0
       - BYBIT_MCP_PORT=8000
+      - BYBIT_MCP_DB_PATH=/app/data/bybit_mcp.db
+    volumes:
+      - bybit-data:/app/data
     restart: unless-stopped
+
+volumes:
+  bybit-data:

@@ -18,6 +18,9 @@ venv/
 # Environment
 .env
 
+# Database
+*.db
+
 # Documentation
 docs/build/
 docs/.docusaurus/
