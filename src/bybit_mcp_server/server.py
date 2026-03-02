@@ -22,6 +22,7 @@ def create_mcp() -> FastMCP:
         kwargs: dict = {
             "stateless_http": True,
             "json_response": True,
+            "streamable_http_path": "/",
             "host": get_host(),
             "port": get_port(),
         }
