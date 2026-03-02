@@ -141,7 +141,7 @@ python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().d
 | `BYBIT_MCP_ADMIN_USERNAME` | `admin` | Admin login username |
 | `BYBIT_MCP_ADMIN_PASSWORD` | — | Admin login password (required) |
 | `BYBIT_MCP_SECRET_KEY` | — | Fernet key for encrypting API keys at rest (required) |
-| `BYBIT_MCP_ISSUER_URL` | — | Public URL of the server (required) |
+| `BYBIT_MCP_ISSUER_URL` | — | Public URL with scheme, e.g. `https://bybit.example.com` (required) |
 | `BYBIT_MCP_DB_PATH` | `./bybit_mcp.db` | SQLite database file path |
 
 ## Development
