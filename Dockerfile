@@ -16,12 +16,10 @@ RUN uv sync --no-dev --frozen
 RUN mkdir -p /app/data
 VOLUME /app/data
 
-# Default: remote HTTP transport with auth
+# Only set non-secret defaults that are always the same in Docker context
 ENV BYBIT_MCP_TRANSPORT=streamable-http
 ENV BYBIT_MCP_HOST=0.0.0.0
-ENV BYBIT_MCP_PORT=8000
 ENV BYBIT_MCP_DB_PATH=/app/data/bybit_mcp.db
-ENV BYBIT_TESTNET=true
 
 EXPOSE 8000
 
