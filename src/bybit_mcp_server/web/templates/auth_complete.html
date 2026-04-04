@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Authorization Complete - Bybit MCP{% endblock %}
+{% block content %}
+<div style="text-align: center;">
+  <div style="font-size: 2.5rem; margin-bottom: 1rem;">&#10003;</div>
+  <h1 style="margin-bottom: 0.5rem;">Authorization Complete</h1>
+  <p class="subtitle">Claude has been connected to your Bybit MCP server.</p>
+  <p style="font-size: 0.85rem; color: #6b7280; margin-bottom: 1.5rem;">
+    Redirecting back to Claude in <span id="countdown">5</span> seconds...
+  </p>
+  <a href="/settings" style="display: inline-block; width: 100%; padding: 0.7rem; background: #f7a600; color: #000; border: none; border-radius: 6px; font-size: 0.95rem; font-weight: 600; text-decoration: none; margin-bottom: 0.75rem;">Go to Settings</a>
+  <p style="font-size: 0.8rem; color: #4b5563;">Or close this tab if you're done.</p>
+</div>
+<script>
+  (function() {
+    var seconds = 5;
+    var el = document.getElementById('countdown');
+    var url = {{ redirect_url | tojson }};
+    var timer = setInterval(function() {
+      seconds--;
+      el.textContent = seconds;
+      if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.href = url;
+      }
+    }, 1000);
+  })();
+</script>
+{% endblock %}

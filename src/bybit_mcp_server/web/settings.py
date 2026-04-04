@@ -58,11 +58,15 @@ def register_settings_routes(mcp: FastMCP, db_path: str) -> None:
         if not verify_admin_credentials(username, password):
             return _render("login.html", request_id=request_id, error="Invalid credentials")
 
-        # OAuth flow: complete authorization and redirect to Claude
+        # OAuth flow: complete authorization and show completion page
         if request_id:
             redirect_url = complete_authorization(db_path, request_id)
             if redirect_url:
-                return RedirectResponse(url=redirect_url, status_code=302)
+                response = _render("auth_complete.html", redirect_url=redirect_url)
+                response.set_cookie(
+                    SESSION_COOKIE, _create_session_cookie(username), httponly=True, max_age=SESSION_MAX_AGE
+                )
+                return response
             return _render("login.html", error="Authorization request expired. Please try again.")
 
         # Direct login: set session cookie and redirect to settings
